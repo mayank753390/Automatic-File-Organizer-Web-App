@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Smart Tools</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <div class="brand-title">Smart Automatically organize File </div>
+          
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-tab="home">🏠 Home</button>
+        <button class="nav-item" data-tab="file">📁 File Organizer</button>
+      </nav>
+
+      <div class="sidebar-footer">Made locally • Use responsibly</div>
+    </aside>
+
+    <main class="main">
+      <!-- HOME -->
+      <section id="tab-home" class="tab active">
+        <h1>🏠 HOME</h1>
+        <p class="lead">Automatically organize your files, scan ports, generate hashes and check passwords.</p>
+      </section>
+
+      <!-- FILE -->
+      <section id="tab-file" class="tab">
+        <h2>📁 File Organizer</h2>
+        <div class="panel">
+          <label>Folder Path (server absolute path)</label>
+          <input id="folderPath" placeholder="/home/user/Downloads or C:\\Users\\You\\Downloads" />
+          <div class="row">
+            <button id="browse" class="btn-ghost">Browse</button>
+            <label class="checkbox"><input type="checkbox" id="copyMode"> Copy instead of move</label>
+          </div>
+          <div class="row">
+            <button id="organizeBtn" class="btn-primary">✎ ORGANIZE FILES</button>
+          </div>
+          <div id="organizeResult" class="output"></div>
+        </div>
+      </section>
+
+      <!-- NETWORK -->
+      <section id="tab-network" class="tab">
+        <h2>🌐 Network Info</h2>
+        <div class="panel">
+          <div class="row">
+            <button id="networkBtn" class="btn-primary">Get Info</button>
+          </div>
+          <div id="networkResult" class="output"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
